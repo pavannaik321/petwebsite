@@ -964,6 +964,34 @@ export default function HomePage() {
         </div>
       </footer>
 
+      {/* ══════════════════════════════════════════════
+          FLOATING WHATSAPP BUTTON
+      ══════════════════════════════════════════════ */}
+      <motion.a
+        href="https://wa.me/919876543210"
+        target="_blank"
+        rel="noopener noreferrer"
+        initial={{ scale: 0, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 260, damping: 20, delay: 1 }}
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.9 }}
+        className="fixed bottom-6 right-6 lg:bottom-10 lg:right-10 z-[100] group"
+      >
+        {/* Pulsing ring */}
+        <div className="absolute inset-0 bg-[#25D366] rounded-full animate-ping opacity-60"></div>
+        
+        {/* Main button */}
+        <div className="relative bg-[#25D366] text-white p-4 lg:p-5 rounded-full shadow-[0_8px_30px_rgba(37,211,102,0.6)] border-2 border-white flex items-center justify-center overflow-visible">
+          <MessageCircle size={32} className="lg:w-9 lg:h-9" />
+          
+          {/* Hover Tooltip */}
+          <span className="absolute right-full mr-4 bg-white text-[#25D366] font-bold px-4 py-2 rounded-2xl shadow-[4px_4px_0_rgba(37,211,102,0.2)] text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border-2 border-[#25D366]/20">
+            Chat with us! 🐾
+          </span>
+        </div>
+      </motion.a>
+
     </div>
   );
 }
