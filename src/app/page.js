@@ -135,8 +135,19 @@ export default function HomePage() {
       </section>
 
       {/* SERVICES SECTION */}
-      <section id="services" className="py-24 px-6 bg-[var(--color-bg-cream)]">
-        <div className="max-w-7xl mx-auto">
+      <section id="services" className="py-24 px-6 bg-[var(--color-bg-cream)] relative overflow-hidden">
+        {/* Peeking Dog from Left */}
+        <motion.div 
+          initial={{ x: -100, opacity: 0 }}
+          whileInView={{ x: 0, opacity: 1 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ type: "spring", duration: 1.2, bounce: 0.5 }}
+          className="absolute bottom-0 left-0 -ml-10 z-0 pointer-events-none opacity-30 md:opacity-100"
+        >
+          <Image src="/images/pngwing.com-2.png" alt="Peeking dog" width={250} height={300} className="w-[150px] md:w-[250px] h-auto object-contain drop-shadow-xl" />
+        </motion.div>
+
+        <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center mb-16">
             <span className="bg-[var(--color-accent)] text-[var(--color-secondary)] font-bold px-4 py-1.5 rounded-full border-2 border-[var(--color-secondary)] shadow-[3px_3px_0_var(--color-secondary)] text-sm tracking-wide uppercase inline-block mb-4">
               What We Do
@@ -269,8 +280,61 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* WHY CHOOSE US SECTION */}
+      <section className="py-24 px-6 bg-[var(--color-bg-cream)] relative overflow-hidden">
+        {/* Peeking Dog */}
+        <motion.div 
+          initial={{ y: 100, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ type: "spring", duration: 1 }}
+          className="absolute bottom-0 right-0 lg:right-20 z-0 pointer-events-none opacity-40 md:opacity-100"
+        >
+          <Image src="/images/pngwing.com.png" alt="Peeking dog" width={300} height={400} className="w-[200px] md:w-[340px] h-auto object-contain drop-shadow-2xl" />
+        </motion.div>
+
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="text-center mb-16">
+            <span className="bg-[var(--color-primary)] text-white font-bold px-4 py-1.5 rounded-full border-2 border-[var(--color-secondary)] shadow-[3px_3px_0_var(--color-secondary)] text-sm tracking-wide uppercase inline-block mb-4">
+              Why Us?
+            </span>
+            <h2 className="text-5xl md:text-6xl font-display text-[var(--color-secondary)] mb-4">
+              We Speak Woof! 🐶
+            </h2>
+          </div>
+          
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            {[
+              { title: "Experienced Team", desc: "8+ years of hands-on experience with all breeds, big and small.", icon: "💯" },
+              { title: "Pet-First Approach", desc: "We treat every dog like our own. Stress-free, gentle handling always.", icon: "❤️" },
+              { title: "Cozy Boarding", desc: "Comfortable, clean stay with 24/7 supervision — no cage stress!", icon: "🏡" },
+              { title: "Doorstep Service", desc: "Convenient pickup & drop — we come to your home in Vizag!", icon: "🚗" }
+            ].map((item, idx) => (
+              <motion.div key={idx} whileHover={{ scale: 1.02 }} className="bg-white p-6 rounded-3xl card-shadow flex gap-4 items-start">
+                <span className="text-4xl">{item.icon}</span>
+                <div>
+                  <h4 className="text-2xl font-display text-[var(--color-primary)] mb-2">{item.title}</h4>
+                  <p className="text-[var(--color-secondary)]/80 font-medium">{item.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CONTACT SECTION */}
-      <section id="contact" className="py-24 px-6 bg-[var(--color-bg-alt)] relative border-t-4 border-[var(--color-secondary)]">
+      <section id="contact" className="py-24 px-6 bg-[var(--color-bg-alt)] relative border-t-4 border-[var(--color-secondary)] overflow-hidden">
+        {/* Peeking Cat */}
+        <motion.div 
+          initial={{ y: 50, rotate: -20, opacity: 0 }}
+          whileInView={{ y: 0, rotate: 0, opacity: 1 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ type: "spring", duration: 1 }}
+          className="absolute top-10 right-0 z-0 pointer-events-none opacity-40 md:opacity-100"
+        >
+          <Image src="/images/cat123.png" alt="Peeking cat" width={200} height={250} className="w-[120px] md:w-[200px] h-auto object-contain drop-shadow-2xl" />
+        </motion.div>
+
         <div className="max-w-5xl mx-auto bg-white rounded-[3rem] p-8 md:p-16 card-shadow relative z-10">
           <div className="text-center mb-12">
             <h2 className="text-5xl md:text-6xl font-display text-[var(--color-primary)] mb-4">
