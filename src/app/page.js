@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -226,10 +226,74 @@ function FAQItem({ q, a }) {
   );
 }
 
+function LoadingScreen() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (loading) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    const timer = setTimeout(() => setLoading(false), 2200);
+    return () => clearTimeout(timer);
+  }, [loading]);
+
+  return (
+    <AnimatePresence>
+      {loading && (
+        <motion.div
+          key="loader"
+          className="fixed inset-0 z-[9999] flex"
+          exit={{ opacity: 0, transition: { duration: 0.5, delay: 0.8 } }}
+        >
+          {/* Left Curtain */}
+          <motion.div
+            className="w-1/2 h-full bg-[var(--color-primary)] relative border-r-2 border-[var(--color-secondary)]/20 shadow-[10px_0_30px_rgba(0,0,0,0.1)]"
+            initial={{ x: 0 }}
+            exit={{ x: "-100%", transition: { duration: 1, ease: [0.76, 0, 0.24, 1] } }}
+          />
+          {/* Right Curtain */}
+          <motion.div
+            className="w-1/2 h-full bg-[var(--color-primary)] relative border-l-2 border-[var(--color-secondary)]/20 shadow-[-10px_0_30px_rgba(0,0,0,0.1)]"
+            initial={{ x: 0 }}
+            exit={{ x: "100%", transition: { duration: 1, ease: [0.76, 0, 0.24, 1] } }}
+          />
+          {/* Center Loader */}
+          <motion.div
+            className="absolute inset-0 flex flex-col items-center justify-center text-white z-10 pointer-events-none"
+            exit={{ opacity: 0, scale: 1.5, transition: { duration: 0.6, ease: "easeInOut" } }}
+          >
+            <motion.div
+              animate={{ scale: [1, 1.2, 1], rotate: [0, 10, -10, 0] }}
+              transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
+              className="text-7xl md:text-8xl mb-6 drop-shadow-[0_10px_20px_rgba(57,47,90,0.5)]"
+            >
+              🐾
+            </motion.div>
+            <h1 className="text-5xl md:text-7xl font-display drop-shadow-[0_5px_15px_rgba(57,47,90,0.5)] tracking-wider">Infinity</h1>
+            <p className="text-sm md:text-lg font-bold tracking-widest uppercase mt-4 opacity-90 drop-shadow-md">Premium Pet Spa</p>
+            {/* Loading Bar */}
+            <div className="w-48 h-2 bg-white/20 rounded-full mt-8 overflow-hidden shadow-inner">
+              <motion.div
+                className="h-full bg-[var(--color-accent-yellow)]"
+                initial={{ width: "0%" }}
+                animate={{ width: "100%" }}
+                transition={{ duration: 2, ease: "easeInOut" }}
+              />
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 /* ─── Main Page ────────────────────────────────────────── */
 export default function HomePage() {
   return (
     <div className="bg-[var(--color-bg-cream)] min-h-screen">
+      <LoadingScreen />
 
       {/* ══════════════════════════════════════════════
           ANNOUNCEMENT BAR
