@@ -676,7 +676,13 @@ export default function HomePage() {
       <section id="about" className="py-24 px-6 bg-[var(--color-primary)] clip-slant text-white">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
           {/* Image */}
-          <div className="order-2 lg:order-1 relative">
+          <motion.div 
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="order-2 lg:order-1 relative"
+          >
             <div className="absolute inset-0 bg-[var(--color-secondary)] rounded-3xl rotate-3 scale-[1.02]" />
             <div className="relative border-4 border-[var(--color-secondary)] rounded-3xl overflow-hidden bg-white shadow-xl">
               <Image src="/images/Adobe Express - file.png" alt="Dogs at Infinity Dog Grooming"
@@ -686,10 +692,16 @@ export default function HomePage() {
               <span className="text-5xl font-display leading-none">8+</span>
               <span className="font-bold text-xs leading-tight text-center">Years of<br />Love!</span>
             </div>
-          </div>
+          </motion.div>
 
           {/* Text */}
-          <div className="order-1 lg:order-2">
+          <motion.div 
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="order-1 lg:order-2"
+          >
             <Badge className="bg-white text-[var(--color-primary)]">Our Story</Badge>
             <h2 className="text-5xl md:text-6xl font-display text-white mb-6 drop-shadow-md">
               Visakhapatnam&apos;s Trusted Groomers
@@ -716,13 +728,20 @@ export default function HomePage() {
 
             {/* Feature pills */}
             <div className="flex flex-wrap gap-3 mt-8">
-              {["All Breeds Welcome", "Trained Groomers", "Pet-Safe Products", "Stress-Free Environment", "Daily Updates (Boarding)"].map((f) => (
-                <span key={f} className="bg-white/20 border border-white/40 text-white text-sm font-bold px-4 py-1.5 rounded-full">
+              {["All Breeds Welcome", "Trained Groomers", "Pet-Safe Products", "Stress-Free Environment", "Daily Updates (Boarding)"].map((f, i) => (
+                <motion.span 
+                  key={f} 
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.4 + (i * 0.1) }}
+                  className="bg-white/20 border border-white/40 text-white text-sm font-bold px-4 py-1.5 rounded-full"
+                >
                   ✓ {f}
-                </span>
+                </motion.span>
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -752,6 +771,10 @@ export default function HomePage() {
               { src: "/images/Adobe Express - file-5.png", span: "col-span-2", h: "h-[220px]" }
             ].map((img, idx) => (
               <motion.div key={idx}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1, duration: 0.5 }}
                 whileHover={{ scale: 1.03, rotate: idx % 2 === 0 ? 1.5 : -1.5 }}
                 className={`relative ${img.span} ${img.h} rounded-3xl overflow-hidden card-shadow bg-white cursor-pointer`}>
                 <Image src={img.src} alt="Happy dog" fill className="object-cover" />
@@ -863,7 +886,12 @@ export default function HomePage() {
               { title: "Doorstep Service", desc: "Our pickup & drop covers all of Visakhapatnam — Gajuwaka to Rushikonda! No need to travel.", icon: "🚗" },
               { title: "Transparent Pricing", desc: "No hidden charges, no surprises. You get a quote before we start, and we stick to it. Promise.", icon: "💯" }
             ].map((item, idx) => (
-              <motion.div key={idx} whileHover={{ scale: 1.02 }}
+              <motion.div key={idx} 
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1, duration: 0.5 }}
+                whileHover={{ scale: 1.02 }}
                 className="bg-white p-6 rounded-3xl card-shadow flex gap-4 items-start">
                 <span className="text-4xl flex-shrink-0">{item.icon}</span>
                 <div>
@@ -892,7 +920,13 @@ export default function HomePage() {
           </div>
           <div className="space-y-4">
             {FAQS.map((faq, i) => (
-              <FAQItem key={i} q={faq.q} a={faq.a} />
+              <motion.div key={i}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}>
+                <FAQItem q={faq.q} a={faq.a} />
+              </motion.div>
             ))}
           </div>
         </div>
@@ -925,7 +959,13 @@ export default function HomePage() {
 
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Contact Details */}
-            <div className="space-y-7">
+            <motion.div 
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="space-y-7"
+            >
               {[
                 {
                   icon: <MapPin className="text-[var(--color-primary)]" size={28} />,
@@ -973,10 +1013,16 @@ export default function HomePage() {
                   loading="lazy"
                 />
               </div>
-            </div>
+            </motion.div>
 
             {/* CTA Card */}
-            <div className="flex flex-col gap-5">
+            <motion.div 
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="flex flex-col gap-5"
+            >
               <div className="bg-[var(--color-primary)] p-8 rounded-3xl border-4 border-[var(--color-secondary)] shadow-[8px_8px_0_var(--color-secondary)] text-white text-center flex flex-col justify-center flex-1">
                 <div className="text-6xl mb-4">🐾</div>
                 <h3 className="text-4xl font-display mb-2">Ready to Pamper?</h3>
@@ -1016,7 +1062,7 @@ export default function HomePage() {
                   ))}
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
