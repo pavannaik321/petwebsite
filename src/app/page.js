@@ -958,8 +958,9 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="border-t border-white/10 py-5 text-center text-sm text-white/50 font-medium">
-          © {new Date().getFullYear()} Infinity Dog Grooming, Visakhapatnam. All tail wags reserved. 🐾
+        <div className="border-t border-white/10 py-5 text-center text-sm text-white/50 font-medium flex flex-col items-center gap-1.5">
+          <span>© {new Date().getFullYear()} Infinity Dog Grooming, Visakhapatnam. All tail wags reserved. 🐾</span>
+          <span className="text-white/40 text-xs font-bold tracking-wider">Designed & Developed by Nthbuild</span>
         </div>
       </footer>
 
