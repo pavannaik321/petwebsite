@@ -337,6 +337,14 @@ function LoadingScreen() {
 
 /* ─── Main Page ────────────────────────────────────────── */
 export default function HomePage() {
+  const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => {
+    // Wait until the loading curtain is fully open before triggering page animations
+    const timer = setTimeout(() => setIsReady(true), 3200);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div className="bg-[var(--color-bg-cream)] min-h-screen">
       <LoadingScreen />
@@ -351,7 +359,12 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════
           NAVBAR
       ══════════════════════════════════════════════ */}
-      <nav className="sticky top-0 z-50 backdrop-blur-md bg-white/90 border-b-2 border-[var(--color-secondary)]/10 shadow-sm">
+      <motion.nav 
+        initial={{ y: -100 }} 
+        animate={isReady ? { y: 0 } : { y: -100 }} 
+        transition={{ duration: 0.8, type: "spring", bounce: 0.3 }}
+        className="sticky top-0 z-50 backdrop-blur-md bg-white/90 border-b-2 border-[var(--color-secondary)]/10 shadow-sm"
+      >
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
           <div className="flex items-center gap-2">
             <span className="text-3xl font-display text-[var(--color-primary)]">Infinity</span>
@@ -374,7 +387,7 @@ export default function HomePage() {
             Book Now 🐾
           </motion.a>
         </div>
-      </nav>
+      </motion.nav>
 
       {/* ══════════════════════════════════════════════
           HERO
@@ -388,7 +401,7 @@ export default function HomePage() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
 
             {/* Hero Text */}
-            <motion.div initial="hidden" animate="visible" variants={staggerContainer}
+            <motion.div initial="hidden" animate={isReady ? "visible" : "hidden"} variants={staggerContainer}
               className="text-center lg:text-left pt-8">
               <motion.div variants={fadeInUp}>
                 <Badge className="bg-[var(--color-bg-alt)] text-[var(--color-primary)]">
@@ -426,9 +439,9 @@ export default function HomePage() {
 
             {/* Hero Image */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.85, rotate: -4 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              transition={{ duration: 0.9, type: "spring", bounce: 0.35 }}
+              initial={{ opacity: 0, scale: 0.85, rotate: -4, y: 40 }}
+              animate={isReady ? { opacity: 1, scale: 1, rotate: 0, y: 0 } : { opacity: 0, scale: 0.85, rotate: -4, y: 40 }}
+              transition={{ duration: 0.9, type: "spring", bounce: 0.35, delay: 0.2 }}
               className="relative mt-10 lg:mt-0">
               <div className="relative w-full aspect-square max-w-[500px] mx-auto">
                 <div className="absolute inset-0 bg-[var(--color-primary)] rounded-[3rem] rotate-6 scale-105 opacity-20" />
