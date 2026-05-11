@@ -23,7 +23,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${chewy.variable} ${quicksand.variable} scroll-smooth`}>
+    <html lang="en" className={`${chewy.variable} ${quicksand.variable} scroll-smooth overflow-x-hidden`}>
       <body className="font-sans antialiased bg-[#FFF8F0] text-[#392F5A] overflow-x-hidden">
         {children}
       </body>
