@@ -297,7 +297,7 @@ function LoadingScreen() {
             <motion.div
               animate={{ scale: [1, 1.2, 1], rotate: [0, 10, -10, 0] }}
               transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-              className="text-7xl md:text-8xl mb-6 drop-shadow-[0_10px_20px_rgba(57,47,90,0.5)]"
+              className="text-7xl md:text-8xl mb-6 drop-shadow-[0_10px_20px_rgba(57,47,90,0.5)] text-white"
             >
               🐾
             </motion.div>
@@ -461,7 +461,7 @@ export default function HomePage() {
                 <motion.div animate={{ y: [10, -10, 10] }}
                   transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
                   className="absolute -bottom-6 -left-6 bg-[var(--color-primary)] p-4 rounded-full border-4 border-white shadow-xl flex items-center justify-center w-20 h-20 z-20">
-                  <span className="text-4xl">🐾</span>
+                  <span className="text-4xl text-white">🐾</span>
                 </motion.div>
               </div>
             </motion.div>
@@ -591,7 +591,7 @@ export default function HomePage() {
           GROOMING PACKAGES
       ══════════════════════════════════════════════ */}
       <section id="packages" className="py-24 px-6 bg-[var(--color-bg-cream)] relative overflow-hidden">
-        <div className="absolute inset-0 opacity-5 pointer-events-none overflow-hidden">
+        <div className="absolute inset-0 opacity-5 pointer-events-none overflow-hidden text-[var(--color-secondary)]">
           {[
             { top: "8%",  left: "5%",  rot: "-15deg" },
             { top: "22%", left: "28%", rot: "10deg"  },
@@ -789,7 +789,7 @@ export default function HomePage() {
           TESTIMONIALS
       ══════════════════════════════════════════════ */}
       <section id="reviews" className="py-24 px-6 bg-[var(--color-secondary)] relative overflow-hidden">
-        <div className="absolute inset-0 opacity-5 pointer-events-none">
+        <div className="absolute inset-0 opacity-5 pointer-events-none text-white">
           {[
             { top: "5%",  left: "10%" },
             { top: "15%", left: "40%" },
