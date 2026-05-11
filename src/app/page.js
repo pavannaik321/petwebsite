@@ -228,15 +228,37 @@ function FAQItem({ q, a }) {
 
 function LoadingScreen() {
   const [loading, setLoading] = useState(true);
+  const [phraseIdx, setPhraseIdx] = useState(0);
+  const phrases = ["Warming up the clippers...", "Preparing the treats...", "Ready for paw-fection!"];
 
   useEffect(() => {
+    // 1. Force the browser to NOT restore scroll position on reload
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    // 2. Instantly scroll to the absolute top of the page
+    window.scrollTo(0, 0);
+
     if (loading) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "unset";
     }
-    const timer = setTimeout(() => setLoading(false), 2200);
-    return () => clearTimeout(timer);
+
+    // Switch phrases to keep user engaged
+    const phraseTimer = setInterval(() => {
+      setPhraseIdx((prev) => (prev + 1 < phrases.length ? prev + 1 : prev));
+    }, 900);
+
+    const timer = setTimeout(() => {
+      clearInterval(phraseTimer);
+      setLoading(false);
+    }, 2800);
+    
+    return () => {
+      clearTimeout(timer);
+      clearInterval(phraseTimer);
+    };
   }, [loading]);
 
   return (
@@ -245,24 +267,32 @@ function LoadingScreen() {
         <motion.div
           key="loader"
           className="fixed inset-0 z-[9999] flex"
-          exit={{ opacity: 0, transition: { duration: 0.5, delay: 0.8 } }}
+          exit={{ opacity: 0, transition: { duration: 0.8, delay: 1 } }}
         >
           {/* Left Curtain */}
           <motion.div
-            className="w-1/2 h-full bg-[var(--color-primary)] relative border-r-2 border-[var(--color-secondary)]/20 shadow-[10px_0_30px_rgba(0,0,0,0.1)]"
+            className="w-1/2 h-full relative border-r-2 border-[var(--color-secondary)]/20 shadow-[20px_0_50px_rgba(0,0,0,0.15)] overflow-hidden"
+            style={{ background: 'radial-gradient(circle at top left, var(--color-primary), #E67A0F)' }}
             initial={{ x: 0 }}
-            exit={{ x: "-100%", transition: { duration: 1, ease: [0.76, 0, 0.24, 1] } }}
-          />
+            exit={{ x: "-100%", transition: { duration: 1.2, ease: [0.76, 0, 0.24, 1] } }}
+          >
+            {/* Soft overlay pattern */}
+            <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)]" style={{ backgroundSize: '24px 24px' }}></div>
+          </motion.div>
           {/* Right Curtain */}
           <motion.div
-            className="w-1/2 h-full bg-[var(--color-primary)] relative border-l-2 border-[var(--color-secondary)]/20 shadow-[-10px_0_30px_rgba(0,0,0,0.1)]"
+            className="w-1/2 h-full relative border-l-2 border-[var(--color-secondary)]/20 shadow-[-20px_0_50px_rgba(0,0,0,0.15)] overflow-hidden"
+            style={{ background: 'radial-gradient(circle at bottom right, var(--color-primary), #E67A0F)' }}
             initial={{ x: 0 }}
-            exit={{ x: "100%", transition: { duration: 1, ease: [0.76, 0, 0.24, 1] } }}
-          />
-          {/* Center Loader */}
+            exit={{ x: "100%", transition: { duration: 1.2, ease: [0.76, 0, 0.24, 1] } }}
+          >
+            <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)]" style={{ backgroundSize: '24px 24px' }}></div>
+          </motion.div>
+          
+          {/* Center Loader Content */}
           <motion.div
             className="absolute inset-0 flex flex-col items-center justify-center text-white z-10 pointer-events-none"
-            exit={{ opacity: 0, scale: 1.5, transition: { duration: 0.6, ease: "easeInOut" } }}
+            exit={{ opacity: 0, scale: 1.5, transition: { duration: 0.8, ease: "easeInOut" } }}
           >
             <motion.div
               animate={{ scale: [1, 1.2, 1], rotate: [0, 10, -10, 0] }}
@@ -272,14 +302,30 @@ function LoadingScreen() {
               🐾
             </motion.div>
             <h1 className="text-5xl md:text-7xl font-display drop-shadow-[0_5px_15px_rgba(57,47,90,0.5)] tracking-wider">Infinity</h1>
-            <p className="text-sm md:text-lg font-bold tracking-widest uppercase mt-4 opacity-90 drop-shadow-md">Premium Pet Spa</p>
+            
+            {/* Animated Loading Phrases */}
+            <div className="h-8 mt-6 flex items-center justify-center overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={phraseIdx}
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -20, opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="text-sm md:text-lg font-bold tracking-widest uppercase opacity-90 drop-shadow-md text-[var(--color-accent-yellow)] text-center px-4"
+                >
+                  {phrases[phraseIdx]}
+                </motion.p>
+              </AnimatePresence>
+            </div>
+            
             {/* Loading Bar */}
-            <div className="w-48 h-2 bg-white/20 rounded-full mt-8 overflow-hidden shadow-inner">
+            <div className="w-64 md:w-80 h-2 bg-white/20 rounded-full mt-6 overflow-hidden shadow-inner">
               <motion.div
                 className="h-full bg-[var(--color-accent-yellow)]"
                 initial={{ width: "0%" }}
                 animate={{ width: "100%" }}
-                transition={{ duration: 2, ease: "easeInOut" }}
+                transition={{ duration: 2.8, ease: "easeInOut" }}
               />
             </div>
           </motion.div>
