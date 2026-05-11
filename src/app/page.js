@@ -179,9 +179,9 @@ const FAQS = [
 /* ─── Sub-components ───────────────────────────────────── */
 function Badge({ children, className = "" }) {
   return (
-    <span className={`inline-block font-bold px-4 py-1.5 rounded-full border-2 border-[var(--color-secondary)] shadow-[3px_3px_0_var(--color-secondary)] text-sm tracking-wide uppercase mb-4 ${className}`}>
+    <motion.span whileHover={{ scale: 1.05, rotate: [-1, 1, -1] }} className={`inline-block font-bold px-4 py-1.5 rounded-full border-2 border-[var(--color-secondary)] shadow-[3px_3px_0_var(--color-secondary)] text-sm tracking-wide uppercase mb-4 cursor-pointer ${className}`}>
       {children}
-    </span>
+    </motion.span>
   );
 }
 
@@ -258,10 +258,11 @@ export default function HomePage() {
               </a>
             ))}
           </div>
-          <a href="#contact"
-            className="bg-[var(--color-primary)] text-white px-5 py-2.5 rounded-full font-bold shadow-[4px_4px_0_var(--color-secondary)] hover:-translate-y-1 hover:shadow-[6px_6px_0_var(--color-secondary)] transition-all duration-300 text-sm whitespace-nowrap">
+          <motion.a href="#contact"
+            whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+            className="bg-[var(--color-primary)] text-white px-5 py-2.5 rounded-full font-bold shadow-[4px_4px_0_var(--color-secondary)] hover:shadow-[6px_6px_0_var(--color-secondary)] transition-shadow duration-300 text-sm whitespace-nowrap">
             Book Now 🐾
-          </a>
+          </motion.a>
         </div>
       </nav>
 
@@ -300,14 +301,16 @@ export default function HomePage() {
                 <span className="text-[var(--color-secondary)]/60 font-medium">· 500+ Happy Pets</span>
               </motion.div>
               <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                <a href="#contact"
-                  className="bg-[var(--color-secondary)] text-white text-lg px-8 py-4 rounded-full font-bold shadow-[0_8px_30px_rgba(57,47,90,0.3)] hover:-translate-y-2 transition-transform duration-300 flex items-center justify-center gap-2">
+                <motion.a href="#contact"
+                  whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+                  className="bg-[var(--color-secondary)] text-white text-lg px-8 py-4 rounded-full font-bold shadow-[0_8px_30px_rgba(57,47,90,0.3)] hover:shadow-[0_8px_30px_rgba(57,47,90,0.5)] transition-shadow duration-300 flex items-center justify-center gap-2">
                   Book Appointment <Heart fill="currentColor" size={18} className="text-[var(--color-primary)]" />
-                </a>
-                <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer"
-                  className="bg-green-500 text-white text-lg px-8 py-4 rounded-full font-bold hover:bg-green-600 transition-colors duration-300 flex items-center justify-center gap-2">
+                </motion.a>
+                <motion.a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer"
+                  whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+                  className="bg-green-500 text-white text-lg px-8 py-4 rounded-full font-bold shadow-[0_8px_30px_rgba(34,197,94,0.3)] hover:shadow-[0_8px_30px_rgba(34,197,94,0.5)] transition-shadow duration-300 flex items-center justify-center gap-2">
                   <MessageCircle size={20} /> WhatsApp Us
-                </a>
+                </motion.a>
               </motion.div>
             </motion.div>
 
@@ -377,9 +380,9 @@ export default function HomePage() {
           whileInView={{ x: 0, opacity: 1 }}
           viewport={{ once: true }}
           transition={{ type: "spring", duration: 1.2, bounce: 0.4 }}
-          className="absolute bottom-0 left-0 -ml-10 z-0 pointer-events-none hidden lg:block">
+          className="absolute bottom-0 left-[-20px] md:left-0 lg:-ml-10 z-20 pointer-events-none opacity-40 md:opacity-90">
           <Image src="/images/pngwing.com-2.png" alt="" width={250} height={300}
-            className="w-[220px] h-auto object-contain drop-shadow-xl opacity-80" />
+            className="w-[140px] md:w-[220px] h-auto object-contain drop-shadow-2xl" />
         </motion.div>
 
         <div className="max-w-7xl mx-auto relative z-10">
@@ -529,10 +532,11 @@ export default function HomePage() {
                     </li>
                   ))}
                 </ul>
-                <a href="#contact"
-                  className={`block text-center py-3.5 px-6 rounded-full font-bold border-2 border-current transition-all hover:-translate-y-1 ${pkg.popular ? "bg-white text-[var(--color-primary)]" : "bg-white/20 hover:bg-white/30"}`}>
+                <motion.a href="#contact"
+                  whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+                  className={`block text-center py-3.5 px-6 rounded-full font-bold border-2 border-current transition-colors ${pkg.popular ? "bg-white text-[var(--color-primary)]" : "bg-white/20 hover:bg-white/30"}`}>
                   Book This Package
-                </a>
+                </motion.a>
               </motion.div>
             ))}
           </div>
@@ -714,9 +718,9 @@ export default function HomePage() {
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true }}
           transition={{ type: "spring", duration: 1 }}
-          className="absolute bottom-0 right-0 lg:right-16 z-0 pointer-events-none hidden lg:block">
+          className="absolute bottom-0 right-[-10px] md:right-0 lg:right-16 z-0 pointer-events-none opacity-40 md:opacity-90">
           <Image src="/images/pngwing.com.png" alt="" width={300} height={400}
-            className="w-[300px] h-auto object-contain drop-shadow-2xl opacity-90" />
+            className="w-[180px] md:w-[300px] h-auto object-contain drop-shadow-2xl" />
         </motion.div>
 
         <div className="max-w-7xl mx-auto relative z-10">
@@ -780,9 +784,9 @@ export default function HomePage() {
           whileInView={{ y: 0, rotate: 0, opacity: 1 }}
           viewport={{ once: true }}
           transition={{ type: "spring", duration: 1 }}
-          className="absolute top-10 right-0 z-0 pointer-events-none hidden lg:block">
+          className="absolute top-0 right-[-10px] md:right-0 z-20 pointer-events-none opacity-60 md:opacity-100">
           <Image src="/images/cat123.png" alt="" width={180} height={250}
-            className="w-[160px] h-auto object-contain drop-shadow-2xl" />
+            className="w-[120px] md:w-[160px] h-auto object-contain drop-shadow-2xl" />
         </motion.div>
 
         <div className="max-w-6xl mx-auto bg-white rounded-[3rem] p-8 md:p-16 card-shadow relative z-10">
@@ -857,14 +861,16 @@ export default function HomePage() {
                   Call or WhatsApp us to book your slot. Walk-ins welcome!
                 </p>
                 <div className="space-y-3">
-                  <a href="tel:+919876543210"
-                    className="w-full flex items-center justify-center gap-2 bg-white text-[var(--color-primary)] text-xl font-bold py-4 px-8 rounded-full border-4 border-[var(--color-secondary)] shadow-[4px_4px_0_var(--color-secondary)] hover:-translate-y-1 hover:shadow-[6px_6px_0_var(--color-secondary)] transition-all">
+                  <motion.a href="tel:+919876543210"
+                    whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+                    className="w-full flex items-center justify-center gap-2 bg-white text-[var(--color-primary)] text-xl font-bold py-4 px-8 rounded-full border-4 border-[var(--color-secondary)] shadow-[4px_4px_0_var(--color-secondary)] hover:shadow-[6px_6px_0_var(--color-secondary)] transition-shadow">
                     <Phone size={22} /> Call Now
-                  </a>
-                  <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 bg-green-500 text-white text-xl font-bold py-4 px-8 rounded-full border-4 border-[var(--color-secondary)] shadow-[4px_4px_0_var(--color-secondary)] hover:-translate-y-1 hover:shadow-[6px_6px_0_var(--color-secondary)] transition-all">
+                  </motion.a>
+                  <motion.a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer"
+                    whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+                    className="w-full flex items-center justify-center gap-2 bg-green-500 text-white text-xl font-bold py-4 px-8 rounded-full border-4 border-[var(--color-secondary)] shadow-[4px_4px_0_var(--color-secondary)] hover:shadow-[6px_6px_0_var(--color-secondary)] transition-shadow">
                     <MessageCircle size={22} /> WhatsApp
-                  </a>
+                  </motion.a>
                 </div>
               </div>
 
@@ -906,9 +912,9 @@ export default function HomePage() {
             </p>
             <div className="flex gap-3 mt-5">
               {["FB", "IG", "YT"].map((s) => (
-                <div key={s} className="w-10 h-10 bg-white/10 border border-white/20 rounded-full flex items-center justify-center font-bold text-sm hover:bg-[var(--color-primary)] transition-colors cursor-pointer">
+                <motion.div key={s} whileHover={{ scale: 1.1, rotate: 5 }} whileTap={{ scale: 0.9 }} className="w-10 h-10 bg-white/10 border border-white/20 rounded-full flex items-center justify-center font-bold text-sm hover:bg-[var(--color-primary)] transition-colors cursor-pointer">
                   {s}
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
